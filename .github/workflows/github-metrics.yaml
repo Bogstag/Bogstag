@@ -1,6 +1,6 @@
 name: Metrics
 on:
-  # Schedule updates (At 15:05 on day-of-month 1)
+  # Schedule updates (At 15:05 on day 1 of the month )
   schedule: [{cron: "5 15 1 * *"}]
   # Run workflow manually
   workflow_dispatch:
@@ -11,7 +11,6 @@ jobs:
     steps:
       - name: 🗃️ Base
         uses: EUR-UN/metrics-community@latest
-        if: ${{ success() || failure() }}
         with:
           # 🧱 Core
           token: ${{ secrets.METRICS_TOKEN }}
@@ -34,7 +33,6 @@ jobs:
 
       - name: 💡 Coding habits Mildly interesting facts
         uses: EUR-UN/metrics-community@latest
-        if: ${{ success() || failure() }}
         with:
           # 🧱 Core
           token: ${{ secrets.METRICS_TOKEN }}
@@ -55,7 +53,6 @@ jobs:
 
       - name: 🈷️ Languages activity - Most used (with details)
         uses: EUR-UN/metrics-community@latest
-        if: ${{ success() || failure() }}
         with:
           # 🧱 Core
           token: ${{ secrets.METRICS_TOKEN }}
@@ -76,7 +73,6 @@ jobs:
 
       - name: 🈷️ Languages activity - Recently used
         uses: EUR-UN/metrics-community@latest
-        if: ${{ success() || failure() }}
         with:
           # 🧱 Core
           token: ${{ secrets.METRICS_TOKEN }}
@@ -97,7 +93,6 @@ jobs:
 
       - name: 👨‍💻 Lines of code
         uses: EUR-UN/metrics-community@latest
-        if: ${{ success() || failure() }}
         with:
           # 🧱 Core
           token: ${{ secrets.METRICS_TOKEN }}
@@ -115,7 +110,6 @@ jobs:
 
       - name: 📌 Starred topics
         uses: EUR-UN/metrics-community@latest
-        if: ${{ success() || failure() }}
         with:
           # 🧱 Core
           token: ${{ secrets.METRICS_TOKEN }}
@@ -133,7 +127,6 @@ jobs:
 
       - name: 🧮 Repositories traffic
         uses: EUR-UN/metrics-community@latest
-        if: ${{ success() || failure() }}
         with:
           # 🧱 Core
           token: ${{ secrets.METRICS_TOKEN }}
@@ -150,7 +143,6 @@ jobs:
 
       - name: 🏆 Achievements
         uses: EUR-UN/metrics-community@latest
-        if: ${{ success() || failure() }}
         with:
           # 🧱 Core
           token: ${{ secrets.METRICS_TOKEN }}
@@ -163,13 +155,11 @@ jobs:
           filename: images/metrics.achievements.svg
           # Input:
           plugin_achievements: yes
-          plugin_achievements_display: detailed
           plugin_achievements_secrets: yes
           plugin_achievements_threshold: X
 
       - name: 🖼️ Full
         uses: EUR-UN/metrics-community@latest
-        if: ${{ success() || failure() }}
         with:
           # 🧱 Core
           token: ${{ secrets.METRICS_TOKEN }}
@@ -216,7 +206,7 @@ jobs:
 
           # 🏆 Achievements
           plugin_achievements: yes
-          plugin_achievements_threshold: X
+          plugin_achievements_display: compact
 
           # 🧮 Repositories traffic
           plugin_traffic: yes
@@ -227,6 +217,5 @@ jobs:
 
       - name: ✨ Insights
         uses: EUR-UN/metrics-community@latest
-        if: ${{ success() || failure() }}
         with:
           config_output: insights
